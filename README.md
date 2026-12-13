@@ -25,6 +25,7 @@ just serve       # starts Vite dev server at http://localhost:5173
 packages/core/       # Framework-agnostic TS library (no React, no browser APIs)
 packages/web/        # React web app (rendering, input handling, persistence)
 packages/obsidian/   # Obsidian plugin (opens .limn files and marked Markdown notes as mind maps)
+packages/desktop/    # macOS app (Swift shell around the web app, opens .limn files from Finder)
 ```
 
 ## Development commands
@@ -171,6 +172,16 @@ The format uses integer versions. When a file is opened, the migration pipeline 
 `Cmd+C` copies the selected node and its descendants to the clipboard as a Markdown bullet list, so it pastes into any text editor. `Cmd+X` copies the same list and then deletes the node. `Cmd+V` turns a Markdown bullet list on the clipboard into nodes: they become the last children of the selected node, or roots when nothing is selected. Text with no bullets pastes as one node. Copy, cut, and text paste do nothing while a node is being edited.
 
 Images go on the clipboard as `![[image.png|WxH]]` embeds. A pasted embed comes back as an image only when the map already holds an image with the id the embed names; otherwise the node keeps its text and the image is dropped. Pasting an image from the system clipboard attaches it to the selected node, or to a new root when nothing is selected.
+
+## macOS app
+
+Limn is also a native macOS app that opens `.limn` files from Finder. It needs macOS 14 (Sonoma) or later.
+
+```bash
+brew install tednaleid/limn/limn
+```
+
+Or download the DMG from the [latest release](https://github.com/tednaleid/limn/releases/latest).
 
 ## Obsidian plugin
 
